@@ -1,596 +1,238 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Juan Jose Jauregui Barba, Robotics and Digital Systems Engineer.">
-  <title>Juan Jose Jauregui | Robotics Engineer</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Juan José Jáuregui Barba, robotics and digital systems engineer in Monterrey. Projects in autonomous navigation, robot manipulation, and embedded control.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Juan José Jáuregui Barba — Robotics Engineer">
+  <meta property="og:description" content="Robotics software, embedded control, and perception. Selected projects, research, and experience.">
+  <meta property="og:image" content="https://jjjau03.github.io/assets/previews/forklift.webp">
+  <meta property="og:type" content="website">
+  <title>Juan José Jáuregui Barba — Robotics Engineer</title>
   <link rel="icon" href="assets/favicon-jjj.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css">
-  <script>(function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- NAV -->
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="shell header-layout">
+      <a class="wordmark" href="#top">
+        <span class="monogram" aria-hidden="true">JJ</span>
+        <span>Juan José Jáuregui</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="projects.html">Projects</a>
+        <a href="#publications">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
-      <a class="btn btn-nav" href="assets/CV.pdf" download>CV ↓</a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14a8.8 8.8 0 0 1-10.7-10.7A8.8 8.8 0 1 0 20.7 14Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
+        </button>
+        <a class="button compact" href="assets/cv.pdf" download><span class="sr-only">Download </span>CV <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-layout">
-
-        <div class="hero-left">
-          
-          <h1 class="hero-name">Juan José Jáuregui Barba</h1>
-
-          <p class="hero-title">Robotics &amp; Digital Systems Engineer</p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">View Projects</a>
-            <a class="btn btn-outline" href="assets/CV.pdf" download>Download CV</a>
-          </div>
-
-          <div class="hero-links">
-            <a href="https://github.com/JJJau03" target="_blank" rel="noreferrer" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              JJJau03
-            </a>
-            <a href="https://linkedin.com/in/juanjojauregui" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              juanjojauregui
-            </a>
-            <a href="https://scholar.google.com/citations?user=RNb2UXoAAAAJ&hl=en" target="_blank" rel="noreferrer" aria-label="Google Scholar">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L0 9.5l4.36 3.4V19l7.64 4 7.64-4v-6.1L22 11.15V17h2V9.5L12 0zm0 2.5l7.36 5.75L12 14 4.64 8.25 12 2.5zm5.64 14.9L12 20.6l-5.64-3.2v-3.53L12 17l5.64-3.13v3.53z"/></svg>
-              Google Scholar
-            </a>
-          </div>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow hero-role">Robotics &amp; Digital Systems Engineer</p>
+        <h1 id="intro-title">Juan José<br>Jáuregui Barba</h1>
+        <p class="intro">I build robotics software for navigation, perception, and embedded control, and take it from simulation to real hardware.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="projects.html">View projects <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="assets/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
         </div>
-
-        <div class="hero-right">
-          <div class="profile-wrap">
-            <div class="profile-img-frame">
-              <img src="assets/me.png" alt="Juan Jose Jauregui Barba">
-            </div>
-            <div class="profile-tag tag-location">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="12"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
-              Monterrey, México
-            </div>
-            <div class="profile-tag tag-status">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="12"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
-              ITESM Grad '26
-            </div>
-          </div>
-
-        </div>
-
       </div>
+      <figure class="portrait">
+        <img src="assets/previews/portrait-skyline.webp" width="640" height="698" alt="Juan José Jáuregui Barba with a city skyline behind him" fetchpriority="high">
+        <figcaption><span class="caption-marker" aria-hidden="true"></span> Tecnológico de Monterrey graduate</figcaption>
+      </figure>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="container two-col">
+    <section id="projects" class="section shell" aria-labelledby="work-title">
+      <div class="section-heading featured-heading">
         <div>
-          <p class="section-label">About Me</p>
-          <h2>About</h2>
+          <p class="eyebrow"><span class="index">01</span> / Projects</p>
+          <h2 id="work-title">Featured project</h2>
         </div>
-        <div class="about-text">
-          <p>
-            I’m a Robotics and Digital Systems Engineer, graduated from Tecnológico de Monterrey. I enjoy building intelligent systems that connect software with the physical world, working across robotics software, embedded systems, and perception.
-
-I’m especially interested in developing solutions that move from simulation to real-world deployment, turning ideas into working systems you can see and interact with.
-
-Outside of engineering, I enjoy going on hikes, building hands-on projects, and working with 3D printers to bring ideas to life.
-          </p>
-        </div>
+        <a class="text-link" href="projects.html">View all projects <span aria-hidden="true">→</span></a>
       </div>
+
+      <article class="feature">
+        <figure class="feature-figure">
+          <a class="media-link feature-media" href="assets/mission1.mp4" data-demo="Warehouse robot — pick-and-place mission" aria-label="Play mission 0:33 — warehouse robot">
+            <img src="assets/previews/forklift.webp" width="800" height="1022" alt="The forklift robot prototype with its LiDAR and lifting mechanism">
+            <img src="assets/previews/localization.webp" width="650" height="650" alt="RViz localization map with the robot’s estimated pose and route">
+            <span class="play-label"><span aria-hidden="true">▶</span> Play mission <span class="play-time">0:33</span></span>
+          </a>
+          <figcaption>Forklift prototype and RViz localization map</figcaption>
+        </figure>
+        <div class="feature-copy">
+          <p class="meta">Manchester Robotics / ITESM · Mar–Jun 2026</p>
+          <h3>Warehouse robot autonomy</h3>
+          <p>A custom ROS 2 stack let a forklift robot move pallets from roller tables and racks to loading docks in a scaled warehouse. The robot planned its own routes, docked using QR codes, and picked up pallets with an FPGA-controlled lift.</p>
+          <p>A C++ particle filter used CUDA to score 600 candidate poses per LiDAR scan on a Jetson Nano. ArUco markers helped the robot recover its position and heading when LiDAR-based localization drifted in featureless aisles.</p>
+          <dl class="results">
+            <div><dt>10 Hz</dt><dd>Localization updates</dd></div>
+            <div><dt>2</dt><dd>Pick-and-place missions on hardware</dd></div>
+          </dl>
+          <p class="feature-role"><strong>Role:</strong> Led the five-person team and designed the ArUco recovery system.</p>
+          <p class="tech">C++ · ROS 2 · CUDA · SLAM · ArUco · FPGA</p>
+          <div class="link-row">
+            <a class="text-link" href="assets/amr.pdf">Technical paper <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://drive.google.com/drive/folders/1t7DX9yP-UUfOrtskFwrFIzdNqKrJuPC_">Mission footage <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section alt">
-      <div class="container">
-        <p class="section-label">Experience</p>
-        <h2>Work experience</h2>
-        <div class="timeline">
-
-          <article class="tl-item">
-            <div class="tl-marker"></div>
-            <div class="tl-content">
-              <div class="tl-header">
-                <div>
-                  <h3>OTIF</h3>
-                  <p class="tl-role">AI Automation Architect · Monterrey, Mexico</p>
-                </div>
-                <span class="tl-date">Aug 2026 – Present</span>
-              </div>
-              <p>
-                Designing and delivering end-to-end AI automation systems with n8n, OpenClaw, and LLMs, wired together through event-driven webhooks and APIs. Deploying backend services on GCP with Cloud Run, Compute Engine, and IAM, and maintaining the automation layer as versioned code for reproducible changes — powering production workflows from candidate intake to interview scheduling.
-              </p>
-              <div class="tl-tags">
-                <span>n8n</span><span>LLMs</span><span>OpenClaw</span><span>Python</span><span>GCP · Cloud Run · IAM</span><span>Webhooks</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="tl-item">
-            <div class="tl-marker"></div>
-            <div class="tl-content">
-              <div class="tl-header">
-                <div>
-                  <h3>National Institute of Advanced Industrial Science and Technology (AIST)</h3>
-                  <p class="tl-role">Technical Training · Tokyo, Japan</p>
-                </div>
-                <span class="tl-date">Aug 2025 – Jan 2026</span>
-              </div>
-              <p>
-                Developed reinforcement learning environments in Isaac Lab for robotic arm and dexterous hand manipulation. Trained and tested behaviors in simulation, and built a sim-to-real deployment pipeline using ROS 2 and ros2_control.
-              </p>
-              <div class="tl-tags">
-                <span>Isaac Lab</span><span>Reinforcement Learning</span><span>ROS 2</span><span>Sim2Real</span><span>ROS2 control</span>
-              </div>
-              <div class="tl-images">
-                <img src="assets/image1.png" alt="AIST internship photo 1">
-                <img src="assets/image2.png" alt="AIST internship photo 2">
-              </div>
-            </div>
-          </article>
-
-        </div>
+    <section id="publications" class="section shell" aria-labelledby="research-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="index">02</span> / Publication</p>
+        <h2 id="research-title">Research</h2>
       </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <div class="container">
-        <p class="section-label">Projects</p>
-        <h2>Selected work</h2>
-        <div class="project-grid">
-
-          <!-- P0: SLAM / AMR -->
-          <article class="project-card featured">
-            <div class="project-media-wrap">
-              <video class="project-media" autoplay muted loop playsinline preload="metadata">
-                <source src="assets/mission1.mp4" type="video/mp4">
-              </video>
-              <span class="proj-tag">SLAM</span>
-            </div>
-            <div class="project-body">
-              <p class="proj-meta">Mar – Jun 2026 · Manchester Robotics · ITESM</p>
-              <h3>Warehouse AMR Autonomy Stack</h3>
-              <p>Real-time C++ localization system combining GPU-accelerated MCL particle scoring, scan-to-map refinement, and loop closure at 10 Hz. Added an ArUco PnP layer to rescue the particle filter from drift in featureless corridors. Validated two full autonomous pick-and-place missions on physical hardware end-to-end.</p>
-              <div class="proj-stack">
-                <span>C++</span><span>SLAM</span><span>MCL</span><span>ArUco</span><span>ROS 2</span><span>CUDA</span><span>FPGA</span>
-              </div>
-              <div class="project-links">
-                <a class="btn btn-small btn-outline" href="https://drive.google.com/drive/folders/1t7DX9yP-UUfOrtskFwrFIzdNqKrJuPC_" target="_blank" rel="noreferrer">Video ↗</a>
-                <a class="btn btn-small btn-outline" href="assets/amr.pdf" target="_blank" rel="noreferrer">Paper ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- P1 -->
-          <article class="project-card featured">
-            <div class="project-media-wrap">
-              <video class="project-media" autoplay muted loop playsinline preload="metadata" poster="assets/ROS2_control.png">
-                <source src="assets/puzzlebot.MP4" type="video/mp4">
-              </video>
-              <span class="proj-tag">Navigation</span>
-            </div>
-            <div class="project-body">
-              <p class="proj-meta">Mar – Jun 2025 · Manchester Robotics · ITESM</p>
-              <h3>Autonomous Diff-Drive Navigation</h3>
-              <p>Jetson-based robot with YOLOv8 detection, HSV color segmentation, PID line following, and a behavior-tree state machine for full mission coordination on a custom "B-shaped" track.</p>
-              <div class="proj-stack">
-                <span>ROS 2</span><span>Computer Vision</span><span>YOLOv8</span><span>Jetson Nano</span><span>PID</span><span>BehaviorTree</span>
-              </div>
-              <div class="project-links">
-                <a class="btn btn-small btn-outline" href="https://github.com/JJJau03/puzzlebot_autonomous_system.git" target="_blank" rel="noreferrer">Repo ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- P2 -->
-          <article class="project-card featured">
-            <div class="project-media-wrap">
-              <video class="project-media" autoplay muted loop playsinline preload="metadata" poster="assets/moveo_ROS2.png">
-                <source src="assets/moveo.mp4" type="video/mp4">
-              </video>
-              <span class="proj-tag">Manipulation</span>
-            </div>
-            <div class="project-body">
-              <p class="proj-meta">Jan – Feb 2025 · Personal Project</p>
-              <h3>Moveo Robotic Arm — Motion Planning &amp; LLM Control</h3>
-              <p>Moveo 5-DOF arm modeling and motion planning using URDF/Xacro, RViz, Gazebo, and MoveIt 2/OMPL, with gripper control for pick-and-place tasks and a hardware interface for deployment on the real arm. Added a natural-language control layer where the Claude API translates plain-English commands into MoveIt 2 goals via a ROS 2 node.</p>
-              <div class="proj-stack">
-                <span>ROS 2</span><span>MoveIt 2</span><span>Gazebo</span><span>OMPL</span><span>URDF/Xacro</span><span>Claude API</span>
-              </div>
-              <div class="project-links">
-                <a class="btn btn-small btn-outline" href="https://github.com/JJJau03/moveo_RoboticArm_ROS2" target="_blank" rel="noreferrer">Repo ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- P4 -->
-          <article class="project-card">
-            <div class="project-media-wrap">
-              <video class="project-media" autoplay muted loop playsinline preload="metadata" poster="assets/stm32-project.png">
-                <source src="assets/tractor_navigation.mp4" type="video/mp4">
-              </video>
-              <span class="proj-tag">Embedded</span>
-            </div>
-            <div class="project-body">
-              <p class="proj-meta">Aug – Nov 2024 · John Deere · ITESM</p>
-              <h3>Waypoint Estimation for Autonomous Navigation</h3>
-              <p>STM32 embedded system integrating real-time IMU and encoder fusion for autonomous tractor navigation. Designed trajectory-tracking control algorithms with hands-on experience in data fusion and communication protocols.</p>
-              <div class="proj-stack">
-                <span>STM32</span><span>IMU</span><span>SPI</span><span>UART</span><span>CAN</span><span>C</span><span>RTOS</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- P4.5 -->
-          <article class="project-card">
-            <div class="project-media-wrap">
-              <img class="project-media" src="assets/stm32_rpi.png" alt="Smart Tractor Monitor STM32 and Raspberry Pi hardware">
-              <span class="proj-tag">Embedded</span>
-            </div>
-            <div class="project-body">
-              <p class="proj-meta">Feb – Jun 2024 · John Deere · ITESM</p>
-              <h3>Smart Tractor Monitor</h3>
-              <p>Smart tractor driving system in collaboration with John Deere. An STM32F103 running a 4-task RMS-scheduled RTOS measures motor speed via an accelerometer, manages gear changes, and streams data over FTDI/UART to a Raspberry Pi that visualizes parameters in real time with Python and issues control commands back to the microcontroller.</p>
-              <div class="proj-stack">
-                <span>STM32F103</span><span>Raspberry Pi</span><span>FTDI</span><span>Python</span><span>RTOS</span><span>Accelerometer</span>
-              </div>
-              <div class="project-links">
-                <a class="btn btn-small btn-outline" href="assets/John_Deere_stm32_rpi.pdf" target="_blank" rel="noreferrer">Paper ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- P5 -->
-          <article class="project-card">
-            <div class="project-media-wrap">
-              <video class="project-media" autoplay muted loop playsinline preload="metadata" poster="assets/fpga-unity.png">
-                <source src="assets/fpga-unity.png" type="image/png">
-              </video>
-              <span class="proj-tag">FPGA</span>
-            </div>
-            <div class="project-body">
-              <p class="proj-meta">Feb – Apr 2024 · John Deere · ITESM</p>
-              <h3>FPGA + Unity Real-Time Simulation</h3>
-              <p>VHDL soft processor on Intel DE10-Lite reading accelerometer data via serial communication to drive a Unity simulation in real time. Demonstrated hardware validation via game-based visualization.</p>
-              <div class="proj-stack">
-                <span>C#</span><span>VHDL</span><span>Intel DE10-Lite</span><span>Unity</span><span>accelerometer</span><span>UART</span>
-              </div>
-            
-            </div>
-          </article>
-
-          <!-- P6 -->
-          <article class="project-card">
-            <div class="project-media-wrap">
-              <video class="project-media" autoplay muted loop playsinline preload="metadata" poster="assets/ROS2_control.png">
-                <source src="assets/ROS2_control_video.mp4" type="video/mp4">
-              </video>
-              <span class="proj-tag">Control</span>
-            </div>
-            <div class="project-body">
-              <p class="proj-meta">Oct 2024 · John Deere · ITESM</p>
-              <h3>DC Motor PID Control System with ROS2</h3>
-              <p>Closed-loop DC motor control system using ROS 2 and micro-ROS on an ESP32. Implemented real-time PID control over ROS topics with encoder feedback for accurate speed regulation and stable performance.</p>
-              <div class="proj-stack">
-                <span>PID</span><span>ROS2</span><span>micro-ROS</span><span>ESP32</span><span>Encoder</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- P7 -->
-          <article class="project-card">
-            <div class="project-media-wrap">
-              <video class="project-media" autoplay muted loop playsinline preload="metadata" poster="assets/ROS2_control.png">
-                <source src="assets/puzzlebot_coppeliaSim.mp4" type="video/mp4">
-              </video>
-              <span class="proj-tag">Simulation</span>
-            </div>
-            <div class="project-body">
-              <p class="proj-meta">CoppeliaSim · Puzzlebot · ITESM</p>
-              <h3>Puzzlebot CoppeliaSim</h3>
-              <p>Built a ROS 2 and CoppeliaSim integration using ZMQ RemoteAPI to control robot wheels and stream camera data. Used OpenCV to detect and track a green ball, applied PID control for smooth movement, and designed a state machine for autonomous target tracking.</p>
-              <div class="proj-stack">
-                <span>ROS 2</span><span>CoppeliaSim</span><span>OpenCV</span><span>PID</span>
-              </div>
-              <div class="project-links">
-                <a class="btn btn-small btn-outline" href="https://github.com/JJJau03/puzzlebot_coppeliaSim.git" target="_blank" rel="noreferrer">Repo ↗</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PUBLICATIONS -->
-    <section id="publications" class="section">
-      <div class="container two-col">
+      <article class="publication">
         <div>
-          <p class="section-label">Publications</p>
-          <h2>Research</h2>
+          <p class="meta">MICAI 2025 · Posters Track · pp. 28–36</p>
+          <h3>Tracking a Small Oil Pan with xArm Using RGB-D Data and Deep Pose Estimation</h3>
+          <p>R. J. H. Cruz, <strong>J. J. Jáuregui Barba</strong>, G. D. R. Alatorre, L. A. M. Ubando</p>
+          <p class="publication-summary">The prototype tracked a small oil pan and guided an xArm to align with it. It used YOLOv8 to isolate the part in Azure Kinect images, then matched the resulting 3D point cloud to a CAD model to estimate the part’s position and orientation. In controlled tests, the tracking loop ran at about 5 Hz with less than 5 mm average alignment error.</p>
+          <div class="link-row">
+            <a class="text-link" href="https://link.springer.com/chapter/10.1007/978-3-032-08704-1_3">Read the paper <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="assets/poster-oilpan.jpg">View poster <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://scholar.google.com/citations?user=RNb2UXoAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div>
-          <article class="project-card">
-            <div class="project-media-wrap">
-              <img class="project-media project-media-contain pub-media" src="assets/6dpose.png" alt="6-DoF oil pan tracking pipeline and registration results">
-              <span class="proj-tag">Perception</span>
+        <figure class="publication-figure">
+          <img src="assets/6dpose.png" width="676" height="596" alt="Original oil pan point cloud followed by coarse and fine alignment results" loading="lazy" decoding="async">
+          <figcaption>Point cloud alignment for 6-DoF pose estimation</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="experience" class="section split shell" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="index">03</span> / Career</p>
+        <h2 id="experience-title">Experience</h2>
+      </div>
+      <div>
+        <!-- OTIF experience (hidden)
+        <article class="entry">
+          <div class="entry-title">
+            <h3>AI Automation Architect</h3>
+            <p class="meta">Aug 2026–Present</p>
+          </div>
+          <p class="organization">OTIF · Monterrey, Mexico</p>
+          <p>Designing and delivering end-to-end AI automation systems with n8n, OpenClaw, and LLMs, wired together through event-driven webhooks and APIs. Deploying backend services on GCP with Cloud Run, Compute Engine, and IAM, and maintaining the automation layer as versioned code for reproducible changes — powering production workflows from candidate intake to interview scheduling.</p>
+          <p class="tech">n8n · OpenClaw · Python · Cloud Run · Compute Engine · IAM</p>
+        </article>
+        -->
+        <article class="entry">
+          <div class="entry-title">
+            <h3>Research Intern</h3>
+            <p class="meta">Aug 2025–Jan 2026</p>
+          </div>
+          <p class="organization">National Institute of Advanced Industrial Science and Technology (AIST) · Tokyo, Japan</p>
+          <p>I built Isaac Lab environments for training robotic arms and dexterous hands to manipulate objects. I tested policies in simulation and built a ROS 2 deployment pipeline to run them on a physical arm.</p>
+          <p class="tech">Isaac Lab · Reinforcement learning · ROS 2 · ros2_control</p>
+          <figure class="experience-figure">
+            <div class="experience-images">
+              <img src="assets/image1.png" width="949" height="523" alt="Parallel dexterous hand training environments in Isaac Lab" loading="lazy" decoding="async">
+              <img src="assets/image2.png" width="1035" height="570" alt="Parallel simulation workstations with robotic arms and coordinate axes" loading="lazy" decoding="async">
             </div>
-            <div class="project-body">
-              <p class="proj-meta">MICAI 2025 Posters Track · 24th Mexican International Conference on Artificial Intelligence, pp. 28–36</p>
-              <h3>Tracking a Small Oil Pan with xArm Using RGB-D Data and Deep Pose Estimation</h3>
-              <p>R. J. H. Cruz, J. J. Jáuregui Barba, G. D. R. Alatorre, L. A. M. Ubando</p>
-              <div class="project-links">
-                <a class="btn btn-small btn-outline" href="https://link.springer.com/chapter/10.1007/978-3-032-08704-1_3" target="_blank" rel="noreferrer">Paper ↗</a>
-                <a class="btn btn-small btn-outline" href="assets/poster-oilpan.jpg" target="_blank" rel="noreferrer">Poster ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
+            <figcaption>Parallel training environments in Isaac Lab</figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section alt">
-      <div class="container">
-        <p class="section-label">Skills</p>
-        <h2>Technical expertise</h2>
-        <div class="skills-layout">
-
-          <div class="skill-group">
-            <h3>Languages</h3>
-            <div class="skill-pills">
-              <span class="pill primary">C</span>
-              <span class="pill primary">C++</span>
-              <span class="pill primary">Python</span>
-              <span class="pill">Rust</span>
-              <span class="pill">CUDA</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Robotics & Simulation</h3>
-            <div class="skill-pills">
-              <span class="pill primary">ROS 2</span>
-              <span class="pill primary">ROS 1</span>
-              <span class="pill primary">MoveIt 2</span>
-              <span class="pill">Isaac Sim</span>
-              <span class="pill">Isaac Lab</span>
-              <span class="pill">Gazebo</span>
-              <span class="pill">Nav2</span>
-              <span class="pill">SLAM</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>AI Automation</h3>
-            <div class="skill-pills">
-              <span class="pill primary">n8n</span>
-              <span class="pill primary">LLMs</span>
-              <span class="pill">OpenClaw</span>
-              <span class="pill">REST APIs</span>
-              <span class="pill">Webhooks</span>
-              <span class="pill">PostgreSQL</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>AI & Perception</h3>
-            <div class="skill-pills">
-              <span class="pill primary">Reinforcement Learning</span>
-              <span class="pill primary">Deep Learning</span>
-              <span class="pill">Point Cloud Processing</span>
-              <span class="pill">Computer Vision</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Embedded & Hardware</h3>
-            <div class="skill-pills">
-              <span class="pill primary">STM32</span>
-              <span class="pill primary">Jetson Nano</span>
-              <span class="pill">Arduino</span>
-              <span class="pill">Raspberry Pi</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Tools & DevOps</h3>
-            <div class="skill-pills">
-              <span class="pill">Docker</span>
-              <span class="pill">Linux</span>
-              <span class="pill">MATLAB</span>
-              <span class="pill">SolidWorks</span>
-              <span class="pill">Git</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Certifications</h3>
-            <div class="skill-pills">
-              <span class="pill cert">SolidWorks CSWP 2025</span>
-              <span class="pill cert">SolidWorks CSWA 2024</span>
-              <span class="pill cert">Lean Six Sigma White Belt</span>
-            </div>
-          </div>
-
-        </div>
+    <section id="about" class="section split shell" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="index">04</span> / Background</p>
+        <h2 id="about-title">About</h2>
       </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="section">
-      <div class="container two-col">
-        <div>
-          <p class="section-label">Education</p>
-          <h2>Academic background</h2>
-        </div>
-        <div>
-          <div class="edu-card">
-            <div class="edu-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M3 9l9-4 9 4-9 4-9-4z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M7 11.5V16c0 .8 2.2 2 5 2s5-1.2 5-2v-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
+      <div class="about-content">
+        <p>I studied Robotics and Digital Systems Engineering at Tecnológico de Monterrey. I’m interested in industrial automation, especially the work it takes to get a prototype running reliably on real equipment.</p>
+        <p>Outside of work, I like hiking and building things with my 3D printer.</p>
+        <div class="education" id="education">
+          <h3>Education</h3>
+          <div class="school">
             <div>
-              <h3>Tecnológico de Monterrey (ITESM)</h3>
-              <p class="edu-sub">Robotics and Digital Systems Engineering · Campus Monterrey</p>
-              <p class="edu-date">Aug 2022 – Jun 2026</p>
-              <p class="edu-courses">Relevant courses: Intelligent Robotics, Control Systems, Advanced Embedded Systems, Robotics Foundation, System Design on Chip, Programmable Logic Design.</p>
+              <h4>Tecnológico de Monterrey (ITESM)</h4>
+              <p>Robotics and Digital Systems Engineering · Campus Monterrey</p>
+              <p>Coursework in intelligent robotics, control, embedded systems, and programmable logic.</p>
             </div>
+            <p class="meta">Aug 2022–Jun 2026</p>
           </div>
-          <div class="edu-card">
-            <div class="edu-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 20h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M6 20V10l6-4 6 4v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M10 20v-4h4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
+          <div class="school">
             <div>
-              <h3>Liceo Internacional</h3>
-              <p class="edu-sub">High School · Quito, Ecuador</p>
-              <p class="edu-date">Sep 2019 – Jun 2022</p>
+              <h4>Liceo Internacional</h4>
+              <p>High school · Quito, Ecuador</p>
             </div>
+            <p class="meta">Sep 2019–Jun 2022</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section alt">
-      <div class="container contact-layout">
-        <div>
-          <p class="section-label">Contact</p>
+    <section id="skills" class="section split shell" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="index">05</span> / Toolkit</p>
+        <h2 id="skills-title">Technical skills</h2>
+      </div>
+      <dl class="skill-list">
+        <div><dt>Programming</dt><dd>C, C++, Python, Rust, CUDA</dd></div>
+        <div><dt>Robotics &amp; simulation</dt><dd>ROS 1/2, MoveIt 2, Nav2, Gazebo, Isaac Sim, Isaac Lab, SLAM</dd></div>
+        <div><dt>Perception &amp; learning</dt><dd>Computer vision, point clouds, deep learning, reinforcement learning</dd></div>
+        <div><dt>Embedded &amp; controls</dt><dd>STM32, ESP32, Jetson Nano, Arduino, Raspberry Pi, RTOS, PID, SPI, UART, CAN</dd></div>
+        <div><dt>Automation &amp; cloud</dt><dd>n8n, OpenClaw, LLM APIs, REST APIs, webhooks, PostgreSQL, Google Cloud</dd></div>
+        <div><dt>Engineering tools</dt><dd>Docker, Linux, Git, MATLAB, SolidWorks</dd></div>
+        <div><dt>Certifications</dt><dd>SolidWorks CSWP (2025), SolidWorks CSWA (2024), Lean Six Sigma White Belt</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="shell contact-layout">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="index">06</span> / Contact</p>
+          <h2 id="contact-title">Get in touch</h2>
+          <a class="contact-email" href="mailto:jauregui.juanjo03@gmail.com">jauregui.juanjo03@gmail.com <span aria-hidden="true">↗</span></a>
         </div>
         <div class="contact-links">
-          <a class="contact-item" href="mailto:jauregui.juanjo03@gmail.com">
-            <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M4 8l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <div>
-              <span class="contact-label">Email</span>
-              <span class="contact-val">jauregui.juanjo03@gmail.com</span>
-            </div>
-          </a>
-          <a class="contact-item" href="https://linkedin.com/in/juanjojauregui" target="_blank" rel="noreferrer">
-            <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6.7 8.8A1.8 1.8 0 106.7 5a1.8 1.8 0 000 3.7zM5.1 10.2h3.2V19H5.1v-8.8zM10.2 10.2h3v1.2h.1c.4-.8 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.6V19h-3.2v-3.9c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v4H10v-8.8z"/>
-              </svg>
-            </span>
-            <div>
-              <span class="contact-label">LinkedIn</span>
-              <span class="contact-val">linkedin.com/in/juanjojauregui</span>
-            </div>
-          </a>
-          <a class="contact-item" href="https://github.com/JJJau03" target="_blank" rel="noreferrer">
-            <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6 0-.6 0-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1 .6-1.3-2.2-.3-4.5-1.1-4.5-4.8 0-1.1.4-2 1-2.6-.1-.3-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.3.1 2.6.6.7 1 1.6 1 2.6 0 3.7-2.3 4.5-4.5 4.8.4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0012 2z"/>
-              </svg>
-            </span>
-            <div>
-              <span class="contact-label">GitHub</span>
-              <span class="contact-val">github.com/JJJau03</span>
-            </div>
-          </a>
+          <a class="text-link" href="https://github.com/JJJau03">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://linkedin.com/in/juanjojauregui">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="assets/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Juan Jose Jauregui Barba · Monterrey, Mexico</span>
-      <span>Robotics &amp; Digital Systems Engineering</span>
+    <div class="shell footer-layout">
+      <p>© 2026 Juan José Jáuregui Barba</p>
+      <a href="#top" class="text-link">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
-  <script>
-    // Theme toggle
-    const SUN = '<svg viewBox="0 0 24 24" fill="none" width="16" height="16"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-    const MOON = '<svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    const toggle = document.getElementById('themeToggle');
-    const root = document.documentElement;
-    function applyTheme(t) {
-      root.setAttribute('data-theme', t);
-      toggle.innerHTML = t === 'dark' ? SUN : MOON;
-      toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    }
-    applyTheme(root.getAttribute('data-theme') || 'light');
-    toggle.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', next);
-      applyTheme(next);
-    });
-
-    // Scroll progress bar
-    const progressBar = document.getElementById('scrollProgress');
-    window.addEventListener('scroll', () => {
-      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
-      progressBar.style.width = pct + '%';
-    }, { passive: true });
-
-    // Active nav highlighting
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          navLinks.forEach(a => a.classList.remove('active'));
-          const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
-          if (link) link.classList.add('active');
-        }
-      });
-    }, { threshold: 0.35 });
-    sections.forEach(s => navObserver.observe(s));
-
-    // Staggered scroll reveal
-    const revealEls = document.querySelectorAll('.project-card, .tl-item, .skill-group, .edu-card');
-    const parents = new Map();
-    revealEls.forEach(el => {
-      const p = el.parentElement;
-      if (!parents.has(p)) parents.set(p, []);
-      parents.get(p).push(el);
-    });
-    parents.forEach(children => {
-      children.forEach((el, i) => el.style.setProperty('--reveal-delay', `${i * 0.09}s`));
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }});
-    }, { threshold: 0.1 });
-    revealEls.forEach(el => { el.classList.add('reveal'); revealObserver.observe(el); });
-  </script>
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
+    <div class="dialog-header">
+      <h2 id="demo-title">Project demo</h2>
+      <form method="dialog"><button class="button compact" type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <video controls playsinline preload="none" aria-labelledby="demo-title"></video>
+    <p class="demo-fallback" hidden>Playback failed. <a class="text-link">Open the video file <span aria-hidden="true">↗</span></a></p>
+  </dialog>
 </body>
 </html>
