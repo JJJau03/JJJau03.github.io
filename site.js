@@ -1,56 +1,38 @@
-const root = document.documentElement;
-const themeToggle = document.getElementById('theme-toggle');
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-
-function isDark() {
-  return root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
-}
-
-function syncThemeToggle() {
-  themeToggle.setAttribute('aria-pressed', String(isDark()));
-}
-
-syncThemeToggle();
-themeToggle.hidden = false;
-systemTheme.addEventListener('change', syncThemeToggle);
-
-themeToggle.addEventListener('click', () => {
-  const theme = isDark() ? 'light' : 'dark';
-  root.dataset.theme = theme;
-  try { localStorage.setItem('theme', theme); } catch {}
-  syncThemeToggle();
-});
-
+// Site JS: video demo dialog, active section highlighting, CV language menu.
 const dialog = document.getElementById('demo-dialog');
-if (typeof dialog.showModal === 'function') {
+if (dialog && typeof dialog.showModal === 'function') {
   const video = dialog.querySelector('video');
   const title = document.getElementById('demo-title');
-  const fallback = dialog.querySelector('.demo-fallback');
-  let trigger;
-
   for (const link of document.querySelectorAll('[data-demo]')) {
-    link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', (event) => {
-      // Preserve open-in-new-tab and other native link shortcuts.
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      trigger = link;
       title.textContent = link.dataset.demo;
-      fallback.hidden = true;
-      fallback.querySelector('a').href = link.href;
       dialog.showModal();
       video.src = link.href;
       video.play().catch(() => {});
     });
   }
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+}
 
-  video.addEventListener('error', () => { if (dialog.open) fallback.hidden = false; });
-  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => {
-    if (dialog.open) return;
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    trigger?.focus({ preventScroll: true });
-  });
+const navLinks = [...document.querySelectorAll('[data-spy] a[href^="#"]')];
+if (navLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      navLinks.forEach((a) => a.classList.remove('is-active'));
+      byId.get(entry.target.id)?.classList.add('is-active');
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+}
+
+// Close the CV language menu on outside click / Escape / after choosing.
+for (const menu of document.querySelectorAll('.cv-menu')) {
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
 }
